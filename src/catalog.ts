@@ -149,6 +149,14 @@ export const tools: Tool[] = [
   },
   {
     category: "Text & Testing",
+    id: "notepad",
+    name: "Notepad",
+    description: "A plain scratch pad for pasting and keeping text.",
+    example: "",
+    actions: [],
+  },
+  {
+    category: "Text & Testing",
     id: "wordcount",
     name: "Word Count",
     description: "Count words, characters, sentences, paragraphs, and lines as you type.",

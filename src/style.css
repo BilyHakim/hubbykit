@@ -373,3 +373,9 @@ kbd { font: 10px var(--mono); border: 1px solid var(--line); border-radius: 2px;
   .markdown-document tr { break-inside: avoid; }
   .markdown-document pre { background: #f1f4f6; }
 }
+
+.category-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.category-bar button { min-height: 34px; padding: 0 14px; border-radius: 17px; }
+.category-bar button[aria-pressed="true"] { border-color: var(--focus); background: var(--active); font-weight: 680; }
+.notepad { flex: 1; min-height: 300px; border: 1px solid var(--line); }
+.notepad textarea { flex: 1; min-height: 50vh; }

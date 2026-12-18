@@ -70,6 +70,10 @@ export const guides: Record<string, readonly string[]> = {
     "Hasil menampilkan teks yang cocok, posisi, dan grup tangkapan. Flag g mencari semua kecocokan. i mengabaikan kapitalisasi. m membuat penanda awal dan akhir berlaku per baris. u memakai aturan Unicode. Opsi gabungan menerapkan semua flag yang ditampilkan. None mencari kecocokan pertama tanpa flag.",
     "Hasil dibatasi hingga 500 kecocokan dan pola yang terlalu lama dihentikan."
   ],
+  "notepad": [
+    "Tempel atau ketik teks apa saja untuk disimpan sementara, seperti Notepad.",
+    "Teks tersimpan otomatis di perangkat ini dan tetap ada saat aplikasi dibuka lagi. Tidak ada teks yang dikirim ke mana pun. Klik Clear untuk mengosongkan."
+  ],
   "wordcount": [
     "Ketik atau tempel teks untuk melihat jumlah kata, karakter, kalimat, paragraf, dan baris.",
     "Baris kosong memisahkan paragraf. Karakter dihitung berdasarkan karakter yang terlihat, termasuk emoji gabungan."

@@ -20,14 +20,18 @@
   let guideDialog = $state<HTMLDialogElement>()
   let showModules = $state(true)
   let query = $derived(search.trim().toLowerCase())
+  const notepadKey = 'hubbykit.notepad'
   let wordCounts = $derived(selected.id === 'wordcount' ? countText(input) : undefined)
   type Theme = 'light' | 'dark'
   const themeKey = 'hubbykit.theme'
   let theme = $state<Theme>(initialTheme())
   let request = 0
   let matches = $derived(tools.filter(tool =>
+    (category === 'All' || tool.category === category) &&
     (tool.name + ' ' + tool.category).toLowerCase().includes(query),
   ))
+  const categories = [...new Set(tools.map(tool => tool.category))]
+  let category = $state('All')
 
   function initialTheme(): Theme {
     try {
@@ -51,6 +55,15 @@
       // Keep the selected theme for the current session.
     }
   }
+
+  function loadNotepad() {
+    try { return localStorage.getItem(notepadKey) ?? '' } catch { return '' }
+  }
+
+  $effect(() => {
+    if (selected.id !== 'notepad') return
+    try { localStorage.setItem(notepadKey, input) } catch { /* Text stays in memory. */ }
+  })
 
   function resetResult() {
     request++
@@ -78,7 +91,7 @@
     drafts.set(selected.id, { input, secondary, option })
     selected = tool
     const draft = drafts.get(tool.id)
-    input = draft?.input ?? (tool.id === 'id' || tool.id === 'password' ? tool.example : '')
+    input = draft?.input ?? (tool.id === 'notepad' ? loadNotepad() : tool.id === 'id' || tool.id === 'password' ? tool.example : '')
     secondary = draft?.secondary ?? (tool.id === 'mock' ? '5' : '')
     option = draft?.option ?? 0
     resetResult()
@@ -141,7 +154,7 @@
 </script>
 
 <header class="app-bar">
-  <div class="identity"><img src={import.meta.env.BASE_URL + 'hubbykit.png'} width="32" height="32" alt="" />HubbyKit</div>
+  <div class="identity"><img src={import.meta.env.BASE_URL + 'hubbykit.svg'} width="32" height="32" alt="" />HubbyKit</div>
   <div class="theme-picker" role="group" aria-label="Color theme">
     <button aria-pressed={theme === 'light'} onclick={() => chooseTheme('light')}>Light</button>
     <button aria-pressed={theme === 'dark'} onclick={() => chooseTheme('dark')}>Dark</button>
@@ -155,6 +168,12 @@
         <h1 id="modules-title">Modules</h1>
         <input type="search" placeholder="Find a tool…" aria-label="Find a tool" bind:value={search} />
       </div>
+
+      <nav class="category-bar" aria-label="Module groups">
+        {#each ['All', ...categories] as name}
+          <button aria-pressed={category === name} onclick={() => (category = name)}>{name}</button>
+        {/each}
+      </nav>
 
       {#if matches.length}
         <ul class="module-grid">
@@ -197,6 +216,15 @@
         </div>
       </dialog>
 
+      {#if selected.id === 'notepad'}
+        <div class="panel notepad">
+          <div class="panel-bar">
+            <label for="source">Notepad</label>
+            <div class="panel-actions"><button onclick={() => (input = '')}>Clear</button></div>
+          </div>
+          <textarea id="source" bind:value={input} spellcheck="false" placeholder="Paste or type text here…"></textarea>
+        </div>
+      {:else}
       {#if selected.actions.length}
         <div class="toolbar">
           <div class="actions">
@@ -280,6 +308,7 @@
           </div>
         {/if}
       </div>
+      {/if}
 
       <footer>
         <span>

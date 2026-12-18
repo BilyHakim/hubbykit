@@ -19,6 +19,7 @@
     diff: 'M4 8h8M8 4v8m5 5h7M4 17h4',
     regex: 'M6 16h.01M15 5v12m-5-9 10 6M10 14l10-6',
     curl: 'M3 5h18v14H3zm4 4 3 3-3 3m6 0h4',
+    notepad: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h5',
     wordcount: 'M4 5h16M4 10h16M4 15h10M4 20h6m7-3 2 2 3-4',
     'markdown-pdf': 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-3 0v6m-3-3 3 3 3-3',
   }
