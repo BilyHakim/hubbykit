@@ -2,6 +2,7 @@
   import { tick } from 'svelte'
   import ModuleIcon from './ModuleIcon.svelte'
   import MarkdownOutput from './MarkdownOutput.svelte'
+  import MarkdownViewer from './MarkdownViewer.svelte'
   import { tools, type Tool } from './catalog'
   import { guides } from './guides'
   import { runTool, type Output } from './tools'
@@ -224,6 +225,8 @@
           </div>
           <textarea id="source" bind:value={input} spellcheck="false" placeholder="Paste or type text here…"></textarea>
         </div>
+      {:else if selected.id === 'markdown-viewer'}
+        <MarkdownViewer example={selected.example} />
       {:else}
       {#if selected.actions.length}
         <div class="toolbar">
@@ -313,7 +316,7 @@
       <footer>
         <span>
           <span class="status-dot"></span> Local processing
-          {#if !wordCounts}<span class="status-divider">·</span> {input.length.toLocaleString()} characters{/if}
+          {#if !wordCounts && selected.id !== 'markdown-viewer'}<span class="status-divider">·</span> {input.length.toLocaleString()} characters{/if}
         </span>
         {#if selected.actions.length}
           <span>

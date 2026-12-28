@@ -21,6 +21,7 @@
     curl: 'M3 5h18v14H3zm4 4 3 3-3 3m6 0h4',
     notepad: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h5',
     wordcount: 'M4 5h16M4 10h16M4 15h10M4 20h6m7-3 2 2 3-4',
+    'markdown-viewer': 'M4 4h16v16H4zm4 5 1.5 1.5L12 8m2 2h3M8 15.5 9.5 17l2.5-2.5m2 2h3',
     'markdown-pdf': 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-3 0v6m-3-3 3 3 3-3',
   }
 </script>

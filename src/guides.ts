@@ -74,6 +74,13 @@ export const guides: Record<string, readonly string[]> = {
     "Tempel atau ketik teks apa saja untuk disimpan sementara, seperti Notepad.",
     "Teks tersimpan otomatis di perangkat ini dan tetap ada saat aplikasi dibuka lagi. Tidak ada teks yang dikirim ke mana pun. Klik Clear untuk mengosongkan."
   ],
+  "markdown-viewer": [
+    "Klik Open file untuk membuka file .md, atau klik Show source lalu tempel teks Markdown.",
+    "Setiap \"[ ]\" atau \"[x]\" di daftar, paragraf, atau tabel tampil sebagai kotak ceklis, kecuali yang ada di dalam kode atau link. Mengklik kotak hanya mengubah tanda tersebut.",
+    "Baris berceklis yang memuat \"Catatan:\" punya kolom isian. Teksnya ditulis setelah \"Catatan:\" di baris yang sama.",
+    "Di aplikasi desktop, klik ceklis dan isian catatan otomatis tersimpan ke file yang dibuka. Perubahan teks di source disimpan dengan tombol Save atau Ctrl+S. Versi web menyimpan dengan mengunduh salinan file.",
+    "Jika file diubah program lain, penyimpanan dibatalkan. Klik Reload untuk memuat isi terbaru. Gambar dari internet atau folder lokal tidak ditampilkan."
+  ],
   "wordcount": [
     "Ketik atau tempel teks untuk melihat jumlah kata, karakter, kalimat, paragraf, dan baris.",
     "Baris kosong memisahkan paragraf. Karakter dihitung berdasarkan karakter yang terlihat, termasuk emoji gabungan."

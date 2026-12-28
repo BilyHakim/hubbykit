@@ -319,6 +319,16 @@ kbd { font: 10px var(--mono); border: 1px solid var(--line); border-radius: 2px;
 .markdown-document code { font-family: var(--mono); }
 .markdown-document table { border-collapse: collapse; max-width: 100%; }
 .markdown-document th, .markdown-document td { border: 1px solid #8497a0; padding: 4px 8px; }
+.markdown-document .task-item { list-style: none; }
+.markdown-document input[type="checkbox"] { width: 16px; height: 16px; margin: 0 4px 0 0; vertical-align: -3px; cursor: pointer; }
+.markdown-document .task-item input.lead { margin-inline: -22px 2px; }
+.markdown-document input.note { width: min(420px, 100%); padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; background: var(--entry); color: inherit; font: inherit; }
+.viewer-status strong { color: var(--ink); }
+.viewer-status strong.unsaved { color: var(--error); }
+.viewer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.viewer-bar button { min-height: 34px; padding: 0 14px; }
+.viewer-status { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.panels.single { grid-template-columns: minmax(0, 1fr); }
 .pdf-dialog {
   width: min(850px, calc(100% - 28px));
   max-height: calc(100% - 28px);

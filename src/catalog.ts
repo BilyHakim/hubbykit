@@ -157,6 +157,14 @@ export const tools: Tool[] = [
   },
   {
     category: "Text & Testing",
+    id: "markdown-viewer",
+    name: "Markdown Viewer",
+    description: "Read Markdown files and tick their checklists.",
+    example: "# Release checklist\n\n- [x] Write the notes\n- [ ] Run the tests\n  - [ ] Unit tests\n  - [ ] Manual check\n- [ ] Publish\n\nClick a box to update the **Markdown** source.",
+    actions: [],
+  },
+  {
+    category: "Text & Testing",
     id: "wordcount",
     name: "Word Count",
     description: "Count words, characters, sentences, paragraphs, and lines as you type.",
